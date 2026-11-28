@@ -56,4 +56,35 @@ document.addEventListener("DOMContentLoaded", () => {
     video.addEventListener("click", toggleSound);
   });
 });
+// Yuletide Carol Music Toggle
+document.addEventListener("DOMContentLoaded", () => {
+  const musicBtn = document.getElementById("yuletide-music-btn");
+  const carolAudio = document.getElementById("yuletide-audio");
 
+  if (musicBtn && carolAudio) {
+    carolAudio.volume = 0.5;
+
+    musicBtn.addEventListener("click", () => {
+      if (carolAudio.paused) {
+        carolAudio.play().then(() => {
+          musicBtn.textContent = "⏸ Pause Yuletide Carol";
+          musicBtn.classList.add("playing");
+        }).catch(() => {});
+      } else {
+        carolAudio.pause();
+        musicBtn.textContent = "🎵 Play Yuletide Carol";
+        musicBtn.classList.remove("playing");
+      }
+    });
+
+    document.querySelectorAll("video").forEach((vid) => {
+      vid.addEventListener("volumechange", () => {
+        if (!vid.muted && !carolAudio.paused) {
+          carolAudio.pause();
+          musicBtn.textContent = "🎵 Play Yuletide Carol";
+          musicBtn.classList.remove("playing");
+        }
+      });
+    });
+  }
+});
